@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpticAI Preorder - Golden Ticket</title>
+<style>
+  :root {
+    --bg:#08090b;
+    --accent:#5ee7c8;
+    --panel:#0f1114;
+    --muted:#9aa3b2;
+    --font: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body {
+    margin:0;
+    font-family: var(--font);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at 20% 20%, rgba(94,231,200,0.1), transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(94,231,200,0.05), transparent 30%),
+                var(--bg);
+    overflow:hidden;
+    color:#e8eef6;
+  }
+  h1{margin-bottom:20px; font-size:2.5rem; text-align:center; color:var(--accent);}
+  form {
+    background: var(--panel);
+    padding:40px 30px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+    position:relative;
+  }
+  input[type="email"]{
+    padding:12px 16px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:16px;
+  }
+  button{
+    padding:12px 16px;
+    border-radius:8px;
+    border:none;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    background:var(--accent);
+    color:#000;
+    transition:0.3s;
+  }
+  button:hover{background:#44d5b6;}
+  #confirmation {
+    color: var(--accent);
+    font-weight:bold;
+    margin-top:10px;
+    opacity:0;
+    transition: opacity 0.6s;
+  }
+  /* Floating particles */
+  .particle{
+    position:absolute;
+    width:6px; height:6px;
+    background:var(--accent);
+    border-radius:50%;
+    opacity:0.6;
+    animation: float 8s linear infinite;
+  }
+  @keyframes float{
+    0%{transform: translateY(0) translateX(0);}
+    50%{transform: translateY(-200px) translateX(50px);}
+    100%{transform: translateY(0) translateX(0);}
+  }
+</style>
+</head>
+<body>
+
+<form id="preorderForm">
+  <h1>Preorder OpticAI</h1>
+  <p>Enter your email to try for the GOLDEN PREORDER TICKET!</p>
+  <input type="email" id="emailInput" placeholder="you@example.com" required>
+  <button type="submit">Submit</button>
+  <div id="confirmation">Thank you! Check your email for confirmation.</div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your public key
+  emailjs.init("HALWVrJvAXOqPnr_I"); // Your public key here
+
+  const form = document.getElementById("preorderForm");
+  const confirmation = document.getElementById("confirmation");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = document.getElementById("emailInput").value;
+
+    emailjs.send("service_bk6s2qm", "template_o52753q", {
+      user_email: email,  // Maps to {{user_email}} in your EmailJS template
+      to_email: "radin.gharavi@outlook.com"
+    })
+    .then(() => {
+      confirmation.style.opacity = "1";
+      form.reset();
+    })
+    .catch((err) => {
+      alert("Oops! Something went wrong. Try again.");
+      console.error(err);
+    });
+  });
+
+  // Floating particles background
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.top = Math.random()*100 + "%";
+    p.style.left = Math.random()*100 + "%";
+    p.style.width = p.style.height = (Math.random()*6 + 4)+"px";
+    p.style.animationDuration = (Math.random()*4 + 4)+"s";
+    document.body.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
